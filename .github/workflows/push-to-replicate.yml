@@ -2,11 +2,6 @@ name: Push Cog Model to Replicate
 
 on:
   workflow_dispatch:
-    inputs:
-      model_slug:
-        description: "Replicate model slug (e.g., your-username/wan22-mmaudio)"
-        required: true
-        type: string
 
 jobs:
   push:
@@ -27,4 +22,4 @@ jobs:
           token: ${{ secrets.REPLICATE_CLI_AUTH_TOKEN }}
 
       - name: Push to Replicate
-        run: cog push "r8.im/${{ inputs.model_slug }}"
+        run: cog push r8.im/masteralexd1-alt/coco
