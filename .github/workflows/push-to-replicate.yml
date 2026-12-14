@@ -1,0 +1,30 @@
+name: Push Cog Model to Replicate
+
+on:
+  workflow_dispatch:
+    inputs:
+      model_slug:
+        description: "Replicate model slug (e.g., your-username/wan22-mmaudio)"
+        required: true
+        type: string
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Free up disk space on runner
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: false
+          docker-buildx: true
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Cog
+        uses: replicate/setup-cog@v2
+        with:
+          token: ${{ secrets.REPLICATE_CLI_AUTH_TOKEN }}
+
+      - name: Push to Replicate
+        run: cog push "r8.im/${{ inputs.model_slug }}"

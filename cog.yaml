@@ -1,0 +1,22 @@
+build:
+  gpu: true
+  python_version: "3.11"
+  system_packages:
+    - "ffmpeg"
+    - "git"
+  python_packages:
+    - "torch==2.5.1"
+    - "torchvision==0.20.1"
+    - "torchaudio==2.5.1"
+    - "git+https://github.com/huggingface/diffusers.git"
+    - "transformers"
+    - "accelerate"
+    - "huggingface_hub"
+    - "imageio"
+    - "imageio-ffmpeg"
+    - "numpy"
+    - "pillow"
+    - "soundfile"
+    - "git+https://github.com/hkchengrex/MMAudio.git"
+
+predict: "predict.py:Predictor"
